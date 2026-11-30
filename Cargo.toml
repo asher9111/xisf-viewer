@@ -1,0 +1,19 @@
+[package]
+name = "xisf-viewer"
+version = "0.1.0"
+edition = "2021"
+description = "Simple XISF / FITS image viewer with auto-stretch, built on rustafits"
+
+[dependencies]
+rustafits = { version = "1.10", default-features = false }
+eframe = "0.29"
+rfd = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+# Image decoding is slow in debug builds; optimize dependencies even there.
+[profile.dev.package."*"]
+opt-level = 2
