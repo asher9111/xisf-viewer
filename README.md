@@ -13,7 +13,8 @@ Decoding, debayering and the STF-style auto-stretch come from
 - Automatic screen stretch, so linear frames are visible immediately
 - Zoom around the cursor, pan, fit / 100%
 - FITS keywords panel
-- Step through all images in the same folder
+- Step through all images in the same folder, keeping zoom and position, so you can compare
+  the same spot across frames (the view resets to fit only when the next image has a different size)
 - Open via button, drag & drop, or command line (`xisf-viewer.exe image.xisf`, so it works with Windows "Open with")
 
 ## Controls

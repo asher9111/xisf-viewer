@@ -205,10 +205,14 @@ impl ViewerApp {
                         wrap_mode: egui::TextureWrapMode::ClampToEdge,
                         mipmap_mode: Some(egui::TextureFilter::Linear),
                     };
+                    // Keep zoom and position when the next frame has the same size
+                    // (e.g. stepping through a session); otherwise start at fit.
+                    let same_size = self.texture.as_ref().map(|t| t.size()) == Some(size);
                     self.texture = Some(ctx.load_texture("image", pixels, options));
                     self.info = Some(info);
-                    self.scale = None;
-                    self.offset = Vec2::ZERO;
+                    if !same_size {
+                        self.reset_view();
+                    }
                 }
                 LoadResult::Err { path, error } => {
                     self.error = Some(format!("{}: {error}", path.display()));
